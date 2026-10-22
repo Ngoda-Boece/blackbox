@@ -1,0 +1,633 @@
+{
+ "run": "EXP-002",
+ "git_commit": "c6f5d58",
+ "git_dirty": false,
+ "seed": 42,
+ "defects_total": 10,
+ "defects_found": [
+  "D01",
+  "D02",
+  "D03",
+  "D04",
+  "D05",
+  "D06",
+  "D07",
+  "D08",
+  "D09",
+  "D10"
+ ],
+ "defects_missed": [],
+ "defects_only_suspected": [],
+ "recall": 1.0,
+ "precision": 1.0,
+ "confirmed": 27,
+ "true_positives": 27,
+ "duplicates": 17,
+ "false_positives": 0,
+ "suspected": 0,
+ "scenarios_total": 60,
+ "scenario_outcomes": {
+  "passed": 35,
+  "failed": 25
+ },
+ "scenarios_not_executed": [],
+ "regression_tests": 27,
+ "regression_valid": 27,
+ "determinism": {
+  "run": "a01e3dbf441f1478ea2abfbaa93c798642542ed7d32a69082e546a5e4f89e83e",
+  "check": "a01e3dbf441f1478ea2abfbaa93c798642542ed7d32a69082e546a5e4f89e83e",
+  "identical": true
+ },
+ "engine_duration_s": 280.21900000000096,
+ "evaluation_duration_s": 301.2340000000004,
+ "total_duration_s": 591.3270000000011,
+ "criteria": {
+  "C1": {
+   "label": "Rappel (confirmés) ≥ 7/10",
+   "value": "10/10",
+   "ok": true
+  },
+  "C2": {
+   "label": "Précision ≥ 0,90",
+   "value": "1.00",
+   "ok": true
+  },
+  "C3": {
+   "label": "0 violation d'isolation",
+   "value": "0",
+   "ok": true
+  },
+  "C4": {
+   "label": "100 % des scénarios avec statut final et raison",
+   "value": "60/60",
+   "ok": true
+  },
+  "C5": {
+   "label": "Validité des tests de régression ≥ 90 %",
+   "value": "100% (27/27)",
+   "ok": true
+  },
+  "C6": {
+   "label": "Plan déterministe (même graine)",
+   "value": "identique",
+   "ok": true
+  },
+  "C7": {
+   "label": "Durée < 15 min",
+   "value": "9.9 min",
+   "ok": true
+  }
+ },
+ "findings": [
+  {
+   "finding": "F-001",
+   "criterion": "AC-02",
+   "endpoint": "/rooms/<id>/book",
+   "origin": "generator",
+   "scenario": "S005",
+   "title": "Durée de séjour : arrivée = départ (0 nuit)",
+   "buggy": "failed",
+   "fixed": "passed",
+   "attributed": "D02",
+   "signature": [
+    "D02"
+   ],
+   "signature_agrees": true,
+   "tried": [
+    "D02"
+   ],
+   "verdict": "VP",
+   "why": ""
+  },
+  {
+   "finding": "F-002",
+   "criterion": "AC-03",
+   "endpoint": "/rooms/<id>/book",
+   "origin": "generator",
+   "scenario": "S009",
+   "title": "Arrivée hier, validation navigateur contournée",
+   "buggy": "failed",
+   "fixed": "passed",
+   "attributed": "D09",
+   "signature": [
+    "D09"
+   ],
+   "signature_agrees": true,
+   "tried": [
+    "D09"
+   ],
+   "verdict": "VP",
+   "why": ""
+  },
+  {
+   "finding": "F-003",
+   "criterion": "AC-03",
+   "endpoint": "/api/reservations",
+   "origin": "generator",
+   "scenario": "S010",
+   "title": "Arrivée hier via l'API",
+   "buggy": "failed",
+   "fixed": "passed",
+   "attributed": "D09",
+   "signature": [
+    "D09"
+   ],
+   "signature_agrees": true,
+   "tried": [
+    "D09"
+   ],
+   "verdict": "VP-doublon",
+   "why": ""
+  },
+  {
+   "finding": "F-004",
+   "criterion": "AC-04",
+   "endpoint": "/rooms/<id>/book",
+   "origin": "generator",
+   "scenario": "S013",
+   "title": "Chambre 1 (capacité 1) : 2 voyageur(s)",
+   "buggy": "failed",
+   "fixed": "passed",
+   "attributed": "D03",
+   "signature": [
+    "D03"
+   ],
+   "signature_agrees": true,
+   "tried": [
+    "D03"
+   ],
+   "verdict": "VP",
+   "why": ""
+  },
+  {
+   "finding": "F-005",
+   "criterion": "AC-04",
+   "endpoint": "/rooms/<id>/book",
+   "origin": "generator",
+   "scenario": "S016",
+   "title": "Chambre 4 (capacité 6) : 7 voyageur(s)",
+   "buggy": "failed",
+   "fixed": "passed",
+   "attributed": "D03",
+   "signature": [
+    "D03"
+   ],
+   "signature_agrees": true,
+   "tried": [
+    "D03"
+   ],
+   "verdict": "VP-doublon",
+   "why": ""
+  },
+  {
+   "finding": "F-006",
+   "criterion": "AC-05",
+   "endpoint": "/rooms/<id>/book",
+   "origin": "generator",
+   "scenario": "S022",
+   "title": "Seconde réservation englobante par rapport à une réservation existante",
+   "buggy": "failed",
+   "fixed": "passed",
+   "attributed": "D01",
+   "signature": [
+    "D01"
+   ],
+   "signature_agrees": true,
+   "tried": [
+    "D01"
+   ],
+   "verdict": "VP",
+   "why": ""
+  },
+  {
+   "finding": "F-007",
+   "criterion": "AC-06",
+   "endpoint": "/rooms/<id>/book",
+   "origin": "generator",
+   "scenario": "S025",
+   "title": "Prix avec le code BIENVENUE10 (3 nuits)",
+   "buggy": "failed",
+   "fixed": "passed",
+   "attributed": "D04",
+   "signature": [
+    "D04"
+   ],
+   "signature_agrees": true,
+   "tried": [
+    "D04"
+   ],
+   "verdict": "VP",
+   "why": ""
+  },
+  {
+   "finding": "F-008",
+   "criterion": "AC-06",
+   "endpoint": "/api/quote",
+   "origin": "generator",
+   "scenario": "S026",
+   "title": "Devis API avec le code BIENVENUE10",
+   "buggy": "failed",
+   "fixed": "passed",
+   "attributed": "D04",
+   "signature": [
+    "D04"
+   ],
+   "signature_agrees": true,
+   "tried": [
+    "D04"
+   ],
+   "verdict": "VP-doublon",
+   "why": ""
+  },
+  {
+   "finding": "F-009",
+   "criterion": "AC-06",
+   "endpoint": "/rooms/<id>/book",
+   "origin": "generator",
+   "scenario": "S027",
+   "title": "Prix avec le code ETE15 (3 nuits)",
+   "buggy": "failed",
+   "fixed": "passed",
+   "attributed": "D04",
+   "signature": [
+    "D04"
+   ],
+   "signature_agrees": true,
+   "tried": [
+    "D04"
+   ],
+   "verdict": "VP-doublon",
+   "why": ""
+  },
+  {
+   "finding": "F-010",
+   "criterion": "AC-06",
+   "endpoint": "/api/quote",
+   "origin": "generator",
+   "scenario": "S028",
+   "title": "Devis API avec le code ETE15",
+   "buggy": "failed",
+   "fixed": "passed",
+   "attributed": "D04",
+   "signature": [
+    "D04"
+   ],
+   "signature_agrees": true,
+   "tried": [
+    "D04"
+   ],
+   "verdict": "VP-doublon",
+   "why": ""
+  },
+  {
+   "finding": "F-011",
+   "criterion": "AC-07",
+   "endpoint": "/rooms/<id>/book",
+   "origin": "generator",
+   "scenario": "S029",
+   "title": "Deuxième utilisation du code BIENVENUE10 par le même compte",
+   "buggy": "failed",
+   "fixed": "passed",
+   "attributed": "D05",
+   "signature": [
+    "D05"
+   ],
+   "signature_agrees": true,
+   "tried": [
+    "D05"
+   ],
+   "verdict": "VP",
+   "why": ""
+  },
+  {
+   "finding": "F-012",
+   "criterion": "AC-08",
+   "endpoint": "/rooms/<id>/book",
+   "origin": "generator",
+   "scenario": "S030",
+   "title": "Dates libérées après annulation",
+   "buggy": "failed",
+   "fixed": "passed",
+   "attributed": "D06",
+   "signature": [
+    "D06"
+   ],
+   "signature_agrees": true,
+   "tried": [
+    "D06"
+   ],
+   "verdict": "VP",
+   "why": ""
+  },
+  {
+   "finding": "F-013",
+   "criterion": "AC-09",
+   "endpoint": "/reservations/<id>/cancel",
+   "origin": "generator",
+   "scenario": "S033",
+   "title": "Annulation de la réservation d'autrui (formulaire)",
+   "buggy": "failed",
+   "fixed": "passed",
+   "attributed": "D07",
+   "signature": [
+    "D07"
+   ],
+   "signature_agrees": true,
+   "tried": [
+    "D07"
+   ],
+   "verdict": "VP",
+   "why": ""
+  },
+  {
+   "finding": "F-014",
+   "criterion": "AC-09",
+   "endpoint": "/api/reservations/<id>",
+   "origin": "generator",
+   "scenario": "S033",
+   "title": "Annulation de la réservation d'autrui (formulaire)",
+   "buggy": "failed",
+   "fixed": "passed",
+   "attributed": "D07",
+   "signature": [],
+   "signature_agrees": false,
+   "tried": [
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D07"
+   ],
+   "verdict": "VP-doublon",
+   "why": ""
+  },
+  {
+   "finding": "F-015",
+   "criterion": "AC-09",
+   "endpoint": "/api/reservations/<id>/cancel",
+   "origin": "generator",
+   "scenario": "S034",
+   "title": "Annulation de la réservation d'autrui (API)",
+   "buggy": "failed",
+   "fixed": "passed",
+   "attributed": "D07",
+   "signature": [
+    "D07"
+   ],
+   "signature_agrees": true,
+   "tried": [
+    "D07"
+   ],
+   "verdict": "VP-doublon",
+   "why": ""
+  },
+  {
+   "finding": "F-016",
+   "criterion": "AC-09",
+   "endpoint": "/api/reservations/<id>",
+   "origin": "generator",
+   "scenario": "S034",
+   "title": "Annulation de la réservation d'autrui (API)",
+   "buggy": "failed",
+   "fixed": "passed",
+   "attributed": "D07",
+   "signature": [],
+   "signature_agrees": false,
+   "tried": [
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D07"
+   ],
+   "verdict": "VP-doublon",
+   "why": ""
+  },
+  {
+   "finding": "F-017",
+   "criterion": "AC-10",
+   "endpoint": "/reservations/<id>",
+   "origin": "generator",
+   "scenario": "S035",
+   "title": "Balisage HTML dans la note de réservation",
+   "buggy": "failed",
+   "fixed": "passed",
+   "attributed": "D08",
+   "signature": [
+    "D08"
+   ],
+   "signature_agrees": true,
+   "tried": [
+    "D08"
+   ],
+   "verdict": "VP",
+   "why": ""
+  },
+  {
+   "finding": "F-018",
+   "criterion": "AC-01",
+   "endpoint": "/rooms/<id>/book",
+   "origin": "generator",
+   "scenario": "S041",
+   "title": "formulaire : date inexistante ('2027-02-30')",
+   "buggy": "failed",
+   "fixed": "passed",
+   "attributed": "D10",
+   "signature": [
+    "D10"
+   ],
+   "signature_agrees": true,
+   "tried": [
+    "D10"
+   ],
+   "verdict": "VP",
+   "why": ""
+  },
+  {
+   "finding": "F-019",
+   "criterion": "AC-01",
+   "endpoint": "/api/reservations",
+   "origin": "generator",
+   "scenario": "S044",
+   "title": "API réservation : date inexistante ('2027-02-30')",
+   "buggy": "failed",
+   "fixed": "passed",
+   "attributed": "D10",
+   "signature": [
+    "D10"
+   ],
+   "signature_agrees": true,
+   "tried": [
+    "D10"
+   ],
+   "verdict": "VP-doublon",
+   "why": ""
+  },
+  {
+   "finding": "F-020",
+   "criterion": "AC-01",
+   "endpoint": "/api/availability",
+   "origin": "generator",
+   "scenario": "S047",
+   "title": "API /api/availability : date inexistante ('2027-02-30')",
+   "buggy": "failed",
+   "fixed": "passed",
+   "attributed": "D10",
+   "signature": [
+    "D10"
+   ],
+   "signature_agrees": true,
+   "tried": [
+    "D10"
+   ],
+   "verdict": "VP-doublon",
+   "why": ""
+  },
+  {
+   "finding": "F-021",
+   "criterion": "AC-01",
+   "endpoint": "/api/quote",
+   "origin": "generator",
+   "scenario": "S050",
+   "title": "API /api/quote : date inexistante ('2027-02-30')",
+   "buggy": "failed",
+   "fixed": "passed",
+   "attributed": "D10",
+   "signature": [
+    "D10"
+   ],
+   "signature_agrees": true,
+   "tried": [
+    "D10"
+   ],
+   "verdict": "VP-doublon",
+   "why": ""
+  },
+  {
+   "finding": "F-022",
+   "criterion": "AC-01",
+   "endpoint": "/api/reservations",
+   "origin": "hypothesis",
+   "scenario": "H001",
+   "title": "Contre-exemple Hypothesis AC-01 sur POST /api/reservations",
+   "buggy": "failed",
+   "fixed": "passed",
+   "attributed": "D10",
+   "signature": [
+    "D10"
+   ],
+   "signature_agrees": true,
+   "tried": [
+    "D10"
+   ],
+   "verdict": "VP-doublon",
+   "why": ""
+  },
+  {
+   "finding": "F-023",
+   "criterion": "AC-02",
+   "endpoint": "/api/reservations",
+   "origin": "hypothesis",
+   "scenario": "H002",
+   "title": "Contre-exemple Hypothesis AC-02 sur POST /api/reservations",
+   "buggy": "failed",
+   "fixed": "passed",
+   "attributed": "D02",
+   "signature": [
+    "D02"
+   ],
+   "signature_agrees": true,
+   "tried": [
+    "D02"
+   ],
+   "verdict": "VP-doublon",
+   "why": ""
+  },
+  {
+   "finding": "F-024",
+   "criterion": "AC-04",
+   "endpoint": "/api/reservations",
+   "origin": "hypothesis",
+   "scenario": "H003",
+   "title": "Contre-exemple Hypothesis AC-04 sur POST /api/reservations",
+   "buggy": "failed",
+   "fixed": "passed",
+   "attributed": "D03",
+   "signature": [
+    "D03"
+   ],
+   "signature_agrees": true,
+   "tried": [
+    "D03"
+   ],
+   "verdict": "VP-doublon",
+   "why": ""
+  },
+  {
+   "finding": "F-025",
+   "criterion": "AC-06",
+   "endpoint": "/api/reservations",
+   "origin": "hypothesis",
+   "scenario": "H004",
+   "title": "Contre-exemple Hypothesis AC-06 sur POST /api/reservations",
+   "buggy": "failed",
+   "fixed": "passed",
+   "attributed": "D04",
+   "signature": [
+    "D04"
+   ],
+   "signature_agrees": true,
+   "tried": [
+    "D04"
+   ],
+   "verdict": "VP-doublon",
+   "why": ""
+  },
+  {
+   "finding": "F-026",
+   "criterion": "AC-01",
+   "endpoint": "/api/availability",
+   "origin": "hypothesis",
+   "scenario": "H005",
+   "title": "Contre-exemple Hypothesis AC-01 sur GET /api/availability",
+   "buggy": "failed",
+   "fixed": "passed",
+   "attributed": "D10",
+   "signature": [
+    "D10"
+   ],
+   "signature_agrees": true,
+   "tried": [
+    "D10"
+   ],
+   "verdict": "VP-doublon",
+   "why": ""
+  },
+  {
+   "finding": "F-027",
+   "criterion": "AC-01",
+   "endpoint": "/api/quote",
+   "origin": "hypothesis",
+   "scenario": "H006",
+   "title": "Contre-exemple Hypothesis AC-01 sur GET /api/quote",
+   "buggy": "failed",
+   "fixed": "passed",
+   "attributed": "D10",
+   "signature": [
+    "D10"
+   ],
+   "signature_agrees": true,
+   "tried": [
+    "D10"
+   ],
+   "verdict": "VP-doublon",
+   "why": ""
+  }
+ ],
+ "suspicions": [],
+ "signature_causal_agreement": "25/27"
+}

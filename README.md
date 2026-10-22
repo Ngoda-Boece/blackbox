@@ -140,9 +140,39 @@ défaut avait déjà été retrouvé, et comme faux positif sinon (avec la raiso
 calcule le rappel, la précision, les scénarios non exécutés, la validité des tests de régression,
 le déterminisme et la durée, puis rend un verdict sur les critères C1 à C7.
 
-## Résultats de la première expérience (EXP-001)
+## Résultats mesurés
 
-RESULTATS_EXP001
+Même graine (42), même machine. Les rapports complets sont dans `docs/experiments/`.
+
+| Mesure | EXP-001 (commit `891bc3d`) | EXP-002 (commit `c6f5d58`) |
+|---|---|---|
+| Défauts retrouvés (confirmés, attribués causalement) | 10/10 | 10/10 |
+| Bugs confirmés rapportés | 27 | 27 |
+| Vrais positifs, dont doublons | 25 (15) | 27 (17) |
+| **Faux positifs** | **2** | **0** |
+| Précision | 0,93 | 1,00 |
+| Suspicions | 0 | 0 |
+| Scénarios (générateur + Hypothesis) | 60 (54 + 6) | 60 (54 + 6) |
+| Scénarios non exécutés | 0 | 0 |
+| Tests de régression valides | 25/27 | 27/27 |
+| Plan déterministe | identique | identique |
+| Durée totale | 10,2 min | 9,9 min |
+| Critères C1 à C7 | 7/7 atteints | 7/7 atteints |
+
+**Ce qu'EXP-001 a révélé.** Les 2 faux positifs (F-008, F-010) étaient un bug *du moteur* :
+l'oracle de prix exigeait la création d'une ressource, alors qu'un devis `GET /api/quote` n'en
+crée jamais. Les deux constats étaient donc « confirmés » pour une mauvaise raison. L'évaluateur
+les a rejetés parce que leur test de régression échouait aussi sur la version corrigée. Le
+correctif (commit `c6f5d58`, avec un test unitaire) a été validé par une nouvelle expérience
+complète, EXP-002, et non par simple affirmation. EXP-001 est conservée telle quelle dans l'historique.
+
+Les doublons sont attendus : par exemple, D10 (erreur 500) se manifeste sur 4 points d'entrée.
+Dans 2 cas sur 27, la signature (critère + endpoint) ne correspond pas à l'attribution causale.
+L'annulation par un tiers est en effet constatée via `GET /api/reservations/<id>`, qui révèle
+le statut « cancelled ». L'attribution causale les rattache correctement à D07.
+
+Ce que Hypothesis a apporté seul : en 60 exemples par propriété, il a retrouvé D02, D03, D04
+et D10. Il n'a pas trouvé D09 (date passée), que seuls les scénarios générés détectent.
 
 ## Limites et biais (à lire avant d'interpréter les chiffres)
 
