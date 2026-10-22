@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Nos chambres</h1>
+{% for room in rooms %}
+  <div class="card">
+    <h2><a href="/rooms/{{ room.id }}">{{ room.name }}</a></h2>
+    <p>Capacité : {{ room.capacity }} personne(s) — {{ "%.2f"|format(room.price_cents / 100) }} € / nuit</p>
+  </div>
+{% endfor %}
+{% endblock %}

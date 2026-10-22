@@ -1,0 +1,23 @@
+# Descripteur de cible : comment déployer la SUT et ce que dit sa spécification publique.
+# Le moteur ne connaît de l'application que ce fichier, spec/SPEC.md et ce qu'il observe en HTTP.
+name = "RésaLocale (démo locale)"
+
+[launch]
+# {python}, {port} et {db} sont remplacés à chaque instance (une instance = un environnement isolé).
+command = ["{python}", "-m", "sut", "--port", "{port}", "--db", "{db}"]
+cwd = "."
+health_path = "/health"
+startup_timeout_s = 20
+
+[scope]
+# Toute requête vers un autre hôte est bloquée (navigateur et sockets Python).
+allowed_hosts = ["127.0.0.1", "localhost"]
+
+[spec]
+tax_rate = "0.10"
+min_nights = 1
+max_nights = 30
+
+[spec.promo_codes]
+BIENVENUE10 = "0.10"
+ETE15 = "0.15"

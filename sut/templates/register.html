@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Inscription — RésaLocale{% endblock %}
+{% block content %}
+<h1>Inscription</h1>
+<form method="post" action="/register" id="register-form">
+  <label>Nom <input type="text" name="name" required></label>
+  <label>Email <input type="email" name="email" required></label>
+  <label>Mot de passe <input type="password" name="password" minlength="8" required></label>
+  <button type="submit">Créer mon compte</button>
+</form>
+{% endblock %}

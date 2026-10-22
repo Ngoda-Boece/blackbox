@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}RésaLocale{% endblock %}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 860px; margin: 0 auto; padding: 16px; color: #1d2433; background: #fafafa; }
+    nav a { margin-right: 12px; }
+    .flash { padding: 8px 12px; border-radius: 6px; margin: 8px 0; }
+    .flash-error { background: #fde2e1; color: #8a1c13; }
+    .flash-success { background: #def7e5; color: #135a2b; }
+    .card { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 12px; margin: 8px 0; }
+    label { display: block; margin-top: 8px; }
+    table { border-collapse: collapse; width: 100%; }
+    td, th { border-bottom: 1px solid #ddd; padding: 6px; text-align: left; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/">Accueil</a>
+    <a href="/help">Aide</a>
+    {% if user %}
+      <a href="/reservations">Mes réservations</a>
+      <span>Bonjour {{ user.name }}</span>
+      <a href="/logout">Déconnexion</a>
+    {% else %}
+      <a href="/login">Connexion</a>
+      <a href="/register">Inscription</a>
+    {% endif %}
+  </nav>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in messages %}
+      <div class="flash flash-{{ cat }}" role="{{ 'alert' if cat == 'error' else 'status' }}">{{ msg }}</div>
+    {% endfor %}
+  {% endwith %}
+  <main>{% block content %}{% endblock %}</main>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ room.name }} — RésaLocale{% endblock %}
+{% block content %}
+<h1>{{ room.name }}</h1>
+<p>Capacité : <span id="capacity">{{ room.capacity }}</span> personne(s) — {{ "%.2f"|format(room.price_cents / 100) }} € / nuit</p>
+{% if user %}
+<form method="post" action="/rooms/{{ room.id }}/book" id="booking-form">
+  <label>Arrivée <input type="date" name="check_in" min="{{ today }}" required></label>
+  <label>Départ <input type="date" name="check_out" min="{{ today }}" required></label>
+  <label>Voyageurs <input type="number" name="guests" min="1" max="{{ room.capacity }}" value="1" required></label>
+  <label>Code promo <input type="text" name="promo_code"></label>
+  <label>Note <textarea name="note" maxlength="500"></textarea></label>
+  <p>Estimation : <output id="quote">—</output></p>
+  <button type="submit">Réserver</button>
+</form>
+<script>
+  const form = document.getElementById("booking-form");
+  form.addEventListener("change", async () => {
+    const p = new URLSearchParams({room_id: "{{ room.id }}", check_in: form.check_in.value,
+      check_out: form.check_out.value, promo_code: form.promo_code.value});
+    if (!form.check_in.value || !form.check_out.value) return;
+    const res = await fetch("/api/quote?" + p);
+    const out = document.getElementById("quote");
+    if (res.ok) { const q = await res.json(); out.textContent = (q.total_cents / 100).toFixed(2) + " €"; }
+    else { out.textContent = "—"; }
+  });
+</script>
+{% else %}
+<p><a href="/login">Connectez-vous</a> pour réserver.</p>
+{% endif %}
+{% endblock %}

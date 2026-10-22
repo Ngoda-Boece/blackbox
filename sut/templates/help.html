@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Aide — RésaLocale{% endblock %}
+{% block content %}
+<h1>Aide</h1>
+<h2>Règles</h2>
+<ul>
+  <li>Séjour de 1 à 30 nuits, arrivée à partir d'aujourd'hui.</li>
+  <li>Le nombre de voyageurs ne peut pas dépasser la capacité de la chambre.</li>
+  <li>Taxe de séjour : 10 %, appliquée après remise.</li>
+  <li>Codes promo : BIENVENUE10 (−10 %), ETE15 (−15 %), une fois par compte.</li>
+</ul>
+<h2>API JSON</h2>
+<ul>
+  <li><code>GET /api/rooms</code> — liste des chambres</li>
+  <li><code>GET /api/rooms/&lt;id&gt;</code> — détail d'une chambre</li>
+  <li><code>GET /api/availability?room_id=&amp;check_in=&amp;check_out=</code> — disponibilité</li>
+  <li><code>GET /api/quote?room_id=&amp;check_in=&amp;check_out=&amp;promo_code=</code> — devis</li>
+  <li><code>GET /api/reservations</code> — mes réservations (connecté)</li>
+  <li><code>POST /api/reservations</code> — réserver (JSON : room_id, check_in, check_out, guests, promo_code, note)</li>
+  <li><code>GET /api/reservations/&lt;id&gt;</code> — détail d'une réservation</li>
+  <li><code>POST /api/reservations/&lt;id&gt;/cancel</code> — annuler</li>
+</ul>
+{% endblock %}

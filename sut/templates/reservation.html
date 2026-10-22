@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Réservation {{ r.id }} — RésaLocale{% endblock %}
+{% block content %}
+<h1>Réservation n° {{ r.id }}</h1>
+<div class="card">
+  <p>Chambre : {{ r.room_name }}</p>
+  <p>Du {{ r.check_in }} au {{ r.check_out }} — {{ r.guests }} voyageur(s)</p>
+  <p>Total : <strong id="total" data-cents="{{ r.total_cents }}">{{ "%.2f"|format(r.total_cents / 100) }} €</strong></p>
+  <p>Statut : <span id="status">{{ r.status }}</span></p>
+  <p>Note : <span id="note">{{ note }}</span></p>
+</div>
+{% if r.status == 'active' %}
+<form method="post" action="/reservations/{{ r.id }}/cancel" id="cancel-form"><button type="submit">Annuler la réservation</button></form>
+{% endif %}
+{% endblock %}
