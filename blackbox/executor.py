@@ -264,7 +264,9 @@ class Runner:
         obs = {"endpoint": path_template(step["path"]), "status": r.status, "json": body,
                "created": created, "reservation_id": body.get("id") if created else None}
         if created:
-            obs["record"], obs["total_cents"] = body, _total_cents(body)
+            obs["record"] = body
+        if 200 <= r.status < 300:
+            obs["total_cents"] = _total_cents(body)
         if body is None:
             obs["text"] = r.text()[:300]
         return obs

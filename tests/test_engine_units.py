@@ -63,3 +63,13 @@ def test_price_oracle():
     ok = evaluate(scenario, [{"status": 201, "created": True, "total_cents": 25245}], ctx)
     bad = evaluate(scenario, [{"status": 201, "created": True, "total_cents": 25650}], ctx)
     assert ok[0]["verdict"] == "passed" and bad[0]["verdict"] == "failed"
+
+
+def test_price_oracle_on_quote_without_creation():
+    """Régression EXP-001 (F-008, F-010) : un devis GET ne crée rien, seul son total compte."""
+    scenario = {"checks": [{"id": "c1", "criterion": "AC-06", "kind": "price", "step": 0, "expect": "",
+                            "args": {"room": 2, "nights": 3, "code": "BIENVENUE10"}}]}
+    ctx = {"spec": SPEC, "rooms": [{"id": 2, "price_cents": 9000, "capacity": 2}], "roles": {}}
+    quote = {"status": 200, "created": False, "total_cents": 26730}
+    assert evaluate(scenario, [quote], ctx)[0]["verdict"] == "passed"
+    assert evaluate(scenario, [{**quote, "total_cents": 27000}], ctx)[0]["verdict"] == "failed"

@@ -101,7 +101,8 @@ def _judge(chk, obs, ctx):
             f", élément injecté #{obs.get('marker')} présent dans le DOM" if obs.get("marker_found")
             else ", texte affiché littéralement")
     if kind in ("price", "not_discounted"):
-        if not obs.get("created"):
+        # Un devis (GET) n'a pas à créer de ressource : seul compte le total renvoyé.
+        if not obs.get("created") and obs.get("total_cents") is None:
             if kind == "not_discounted":
                 return True, _fmt(obs) + " (code refusé : conforme)"
             return False, _fmt(obs) + " (impossible de vérifier le prix)"
