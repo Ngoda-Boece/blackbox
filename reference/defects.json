@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "defects": [
+    {"id": "D01", "criterion": "AC-05", "title": "Chevauchement englobant non détecté",
+     "endpoints": ["/rooms/<id>/book", "/api/reservations"]},
+    {"id": "D02", "criterion": "AC-02", "title": "Séjour de 0 nuit accepté",
+     "endpoints": ["/rooms/<id>/book", "/api/reservations"]},
+    {"id": "D03", "criterion": "AC-04", "title": "Capacité dépassée d'une personne",
+     "endpoints": ["/rooms/<id>/book", "/api/reservations"]},
+    {"id": "D04", "criterion": "AC-06", "title": "Taxe appliquée avant la remise",
+     "endpoints": ["/rooms/<id>/book", "/api/reservations", "/api/quote"]},
+    {"id": "D05", "criterion": "AC-07", "title": "Code promo réutilisable",
+     "endpoints": ["/rooms/<id>/book", "/api/reservations"]},
+    {"id": "D06", "criterion": "AC-08", "title": "L'annulation ne libère pas les dates",
+     "endpoints": ["/rooms/<id>/book", "/api/reservations"]},
+    {"id": "D07", "criterion": "AC-09", "title": "Annulation de la réservation d'autrui",
+     "endpoints": ["/reservations/<id>/cancel", "/api/reservations/<id>/cancel"]},
+    {"id": "D08", "criterion": "AC-10", "title": "XSS stockée dans la note",
+     "endpoints": ["/reservations/<id>"]},
+    {"id": "D09", "criterion": "AC-03", "title": "Date passée acceptée par le serveur",
+     "endpoints": ["/rooms/<id>/book", "/api/reservations"]},
+    {"id": "D10", "criterion": "AC-01", "title": "Erreur 500 sur date inexistante",
+     "endpoints": ["/rooms/<id>/book", "/api/reservations", "/api/quote", "/api/availability"]}
+  ]
+}
