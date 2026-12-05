@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use BLACKBOX, please cite it as below."
+title: "BLACKBOX: black-box bug discovery for web applications"
+abstract: "Explores a running web app with Playwright, generates scenarios, runs each in isolation, confirms failures on fresh replays and turns each confirmed bug into a pytest regression test. Evaluated against 10 injected defects with causal attribution."
+type: software
+authors:
+  - family-names: "Ngoda Lontsi"
+    given-names: "Ael Boece"
+    alias: "Ngoda-Boece"
+    website: "https://ngoda-boece.pages.dev/en/"
+repository-code: "https://github.com/Ngoda-Boece/blackbox"
+license: Apache-2.0
+version: "1.0.0"
+date-released: "2026-12-06"
+keywords: [testing, playwright, bug-detection, property-based-testing, hypothesis, regression-testing]
