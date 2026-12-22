@@ -35,6 +35,8 @@ def main(argv=None):
     run.add_argument("--plan-only", action="store_true")
     run.add_argument("--headed", action="store_true", help="navigateur visible")
     args = ap.parse_args(argv)
+    if min(args.replays, args.fuzz_examples, args.max_scenarios) < 0:
+        ap.error("--replays, --fuzz-examples et --max-scenarios doivent être positifs ou nuls")
 
     guard.install()  # avant tout import susceptible de toucher au disque de la cible
     from .engine import run_engine

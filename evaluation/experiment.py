@@ -7,6 +7,7 @@
 """
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -27,6 +28,12 @@ def main():
     run_dir = ROOT / "runs" / a.id
     if run_dir.exists():
         sys.exit(f"{run_dir} existe déjà : choisissez un autre --id")
+    archived = sorted((ROOT / "docs" / "experiments").glob(f"{a.id}-*"))
+    if archived:  # runs/ n'est pas suivi par Git : sur un clone neuf, seule l'archive prouve que l'expérience existe
+        sys.exit(f"{a.id} est déjà archivée ({archived[0].name}) : une expérience enregistrée n'est jamais remplacée")
+    # Un SUT_FIXES resté dans le terminal ferait tester une version corrigée sans que rien ne le dise.
+    if os.environ.pop("SUT_FIXES", None):
+        print("ATTENTION : SUT_FIXES était défini ; ignoré, l'expérience porte sur la version boguée.")
     dirty = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     if dirty:
         print("ATTENTION : arbre Git modifié, l'expérience ne sera pas exactement reproductible.\n" + dirty)

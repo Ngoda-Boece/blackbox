@@ -68,6 +68,11 @@ def evaluate(scenario: dict, steps: list[dict], ctx: dict) -> list[dict]:
             continue
         obs = steps[chk["step"]]
         res["endpoint"] = obs.get("endpoint")
+        if chk["kind"] == "no_markup" and (obs.get("status") is None or obs["status"] >= 400):
+            # Page d'erreur : l'absence du balisage n'y prouve rien.
+            res["observed"] = _fmt(obs) + " (page non affichée, injection non vérifiable)"
+            results.append(res)
+            continue
         ok, observed = _judge(chk, obs, ctx)
         res["verdict"] = "passed" if ok else "failed"
         res["observed"] = observed

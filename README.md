@@ -44,7 +44,7 @@ et ne lit jamais son code. `tests/test_isolation.py` vérifie toutes ces interdi
 ```powershell
 cd C:\Users\HP\projects\blackbox
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements.lock.txt   # versions exactes, Python 3.11
 .\.venv\Scripts\python.exe -m playwright install chromium
 ```
 
@@ -173,6 +173,17 @@ le statut « cancelled ». L'attribution causale les rattache correctement à D0
 
 Ce que Hypothesis a apporté seul : en 60 exemples par propriété, il a retrouvé D02, D03, D04
 et D10. Il n'a pas trouvé D09 (date passée), que seuls les scénarios générés détectent.
+
+## Dépannage
+
+| Symptôme | Que faire |
+|---|---|
+| `Executable doesn't exist` | `python -m playwright install chromium` |
+| `contient déjà une exécution` | Choisir un autre `--out` : deux exécutions ne se mélangent jamais |
+| `est déjà archivée` | Choisir un autre `--id` : les expériences de `docs/experiments/` ne sont jamais remplacées |
+| Code de sortie 2, « aucun scénario n'a pu être exécuté » | Lire `runs/<id>/journal.jsonl` et `server_logs/` : la cible ou le navigateur ne démarre pas |
+| Moins de bugs que prévu avec le moteur seul | Vérifier que `SUT_FIXES` n'est pas resté défini dans le terminal |
+| Constats tous en suspicion | `--replays 0` ne confirme rien ; garder au moins 1 rejeu |
 
 ## Limites et biais (à lire avant d'interpréter les chiffres)
 

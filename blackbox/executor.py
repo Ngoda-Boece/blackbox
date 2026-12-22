@@ -117,7 +117,10 @@ class Runner:
         if failed:
             result["outcome"] = "failed"
         elif result["outcome"] is None:
-            result["outcome"] = "passed"
+            unclear = [c for c in result["checks"] if c["verdict"] == "inconclusive"]
+            result["outcome"] = "inconclusive" if unclear else "passed"
+            if unclear:
+                result["reason"] = f"vérification impossible : {unclear[0]['observed']}"
         result["duration_s"] = round(time.monotonic() - t0, 3)
         return result
 

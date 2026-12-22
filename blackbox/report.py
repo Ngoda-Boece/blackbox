@@ -37,7 +37,7 @@ def engine_report(meta, scenarios, results, findings, fuzz_stats) -> str:
     L += ["", "## Recherche par propriétés (Hypothesis)", "", "| Critère | Point d'entrée | Exemples | Contre-exemple |",
           "|---|---|---|---|"]
     for st in fuzz_stats:
-        ce = f"`{st['counterexample']}`" if st["counterexample"] else "—"
+        ce = f"`{st['counterexample']}`" if st["counterexample"] else (f"⚠ non testé : {st['error']}" if st.get("error") else "—")
         L.append(f"| {st['criterion']} | {st['endpoint']} | {st['examples']} | {ce} |")
     L += ["", "## Tous les scénarios", "", "| ID | Stratégie | Critères | Titre | Résultat |", "|---|---|---|---|---|"]
     for s in scenarios:

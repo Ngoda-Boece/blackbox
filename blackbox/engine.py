@@ -54,7 +54,7 @@ class Engine:
         for c in failed:
             reproduced = sum(1 for r in replays if any(x["id"] == c["id"] and x["verdict"] == "failed"
                                                        for x in r["checks"]))
-            confirmed = reproduced == len(replays)
+            confirmed = bool(replays) and reproduced == len(replays)  # sans rejeu, rien n'est confirmé
             self._add_finding(scenario, res, c, "confirmed" if confirmed else "suspected",
                               f"reproduit {1 + reproduced}/{1 + len(replays)} exécutions en environnement neuf")
         s.set_scenario_status(scenario["id"], "failed",
@@ -151,11 +151,20 @@ class Engine:
         confirmed = sum(f["status"] == "confirmed" for f in self.findings)
         s.log("run", f"fin : {len(self.scenarios)} scénarios, {confirmed} bugs confirmés, "
                      f"{len(self.findings) - confirmed} suspicions")
+        done = sum(r["outcome"] in ("passed", "failed") for r in self.results.values())
+        lost = len(self.scenarios) - done
+        if lost:
+            s.log("run", f"{lost}/{len(self.scenarios)} scénarios sans résultat (erreur, non concluant ou budget) : "
+                         "l'absence de bug n'y est pas démontrée", level="warn")
+        if self.scenarios and not done:
+            s.log("run", "aucun scénario n'a pu être exécuté : ce rapport ne dit rien de la cible", level="error")
         s.close()
-        return 0
+        return 0 if done or not self.scenarios else 2
 
 
 def run_engine(args, out: Path, meta: dict) -> int:
+    if (out / "blackbox.db").exists():
+        raise SystemExit(f"{out} contient déjà une exécution : les constats se mélangeraient. Choisissez un autre --out.")
     engine = Engine(args, out, meta)
     try:
         return engine.run()

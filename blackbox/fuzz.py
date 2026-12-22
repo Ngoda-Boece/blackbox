@@ -128,8 +128,14 @@ def search(playwright, target, model, store, seed=42, max_examples=60):
             reg_form = view.register
             if method == "POST":
                 r = auth_semantics(reg_form)
-                req.post(reg_form["action"], form={r["email"]: "fuzz@example.test", r["password"]: "Motdepasse-123",
-                                                   r.get("name", "name"): "Fuzz"})
+                signup = req.post(reg_form["action"], form={r["email"]: "fuzz@example.test", r["password"]: "Motdepasse-123",
+                                                            r.get("name", "name"): "Fuzz"})
+                if not signup.ok:  # sans compte, tout est refusé et chaque propriété semblerait respectée
+                    store.error("fuzz", f"inscription refusée ({signup.status}) : {criterion} {method} {path} non testé")
+                    stats.append({"criterion": criterion, "endpoint": f"{method} {path}", "examples": 0,
+                                  "counterexample": None, "observed": None, "error": f"inscription refusée ({signup.status})"})
+                    req.dispose()
+                    continue
 
             @hseed(seed)
             @settings(max_examples=max_examples, deadline=None, database=None,
@@ -152,18 +158,20 @@ def search(playwright, target, model, store, seed=42, max_examples=60):
                     failures.append((body, res))
                     raise AssertionError(f"{criterion} violé : {body} -> {res}")
 
+            error = None
             try:
                 prop_test()
             except Exception as exc:  # AssertionError, Flaky, ExceptionGroup…
                 if not failures:
+                    error = f"{type(exc).__name__} : recherche interrompue"
                     store.error("fuzz", f"propriété {criterion} {method} {path} : erreur", exc)
             req.dispose()
         found = failures[-1] if failures else None
         stats.append({"criterion": criterion, "endpoint": f"{method} {path}", "examples": examples[0],
                       "counterexample": found[0] if found else None,
-                      "observed": found[1] if found else None})
+                      "observed": found[1] if found else None, **({"error": error} if error else {})})
         store.log("fuzz", f"{criterion} {method} {path} : {examples[0]} exemples, "
-                  f"{'contre-exemple ' + str(found[0]) if found else 'aucun contre-exemple'}")
+                  f"{'contre-exemple ' + str(found[0]) if found else error or 'aucun contre-exemple'}")
         if found:
             scenarios.append(_scenario(criterion, method, path, found[0], view, target.spec, len(scenarios) + 1))
     return scenarios, stats
